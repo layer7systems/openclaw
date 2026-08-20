@@ -366,6 +366,7 @@ export function resolvePreparedExecEnvironment(params: {
   channelContext?: PluginHookChannelContext;
   defaultPathPrepend: string[];
   pluginEnv?: Record<string, string>;
+  requestEnv?: Readonly<Record<string, string>>;
   storeEnv?: Record<string, string>;
   storeSecretEnv?: Record<string, string>;
   secretEgressEnv?: Record<string, string>;
@@ -375,6 +376,9 @@ export function resolvePreparedExecEnvironment(params: {
   warnings: string[];
 }): { env: Record<string, string>; requestedEnv?: Record<string, string> } {
   const inheritedBaseEnv = coerceEnv(process.env);
+  if (params.requestEnv) {
+    Object.assign(inheritedBaseEnv, params.requestEnv);
+  }
   if (params.secretEgressEnv) {
     Object.assign(inheritedBaseEnv, params.secretEgressEnv);
   }

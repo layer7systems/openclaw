@@ -111,6 +111,7 @@ export function resolveEmbeddedAuthCooldownProbePolicy(params: {
  */
 export function createEmbeddedRunAuthController(params: {
   config: RunEmbeddedAgentParams["config"];
+  env?: Readonly<Record<string, string>>;
   agentDir: string;
   workspaceDir: string;
   authStore: AuthProfileStore;
@@ -207,12 +208,12 @@ export function createEmbeddedRunAuthController(params: {
       provider: prepareParams.runtimeModel.provider,
       config: params.config,
       workspaceDir: params.workspaceDir,
-      env: process.env,
+      env: params.env ?? process.env,
       context: {
         config: params.config,
         agentDir: params.agentDir,
         workspaceDir: params.workspaceDir,
-        env: process.env,
+        env: params.env ?? process.env,
         provider: prepareParams.runtimeModel.provider,
         modelId: params.getModelId(),
         model: prepareParams.runtimeModel,
@@ -476,7 +477,7 @@ export function createEmbeddedRunAuthController(params: {
           provider,
           config: params.config,
           workspaceDir: params.workspaceDir,
-          env: process.env,
+          env: params.env ?? process.env,
         }),
       });
     if (params.fallbackConfigured) {

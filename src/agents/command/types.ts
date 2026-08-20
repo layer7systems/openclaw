@@ -58,6 +58,8 @@ export type AgentRunContext = {
 /** Full trusted option surface for running an agent command. */
 export type AgentCommandOpts = {
   message: string;
+  /** Trusted request-scoped environment. Never persisted or logged. */
+  runEnv?: Readonly<Record<string, string>>;
   /** User-visible transcript body; defaults to message and excludes runtime-only context. */
   transcriptMessage?: string;
   /** Durable media metadata for the user-visible transcript turn. */

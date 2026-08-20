@@ -1260,10 +1260,13 @@ export async function prepareCliRunContext(
       env:
         mcpLoopbackRuntime && mcpClientGrant
           ? {
+              ...params.env,
               OPENCLAW_MCP_TOKEN: mcpClientGrant.token,
               OPENCLAW_MCP_CLI_CAPTURE_KEY: "",
             }
-          : undefined,
+          : params.env
+            ? { ...params.env }
+            : undefined,
       warn: (message) => cliBackendLog.warn(message),
     });
     const cleanupPreparedBackend =

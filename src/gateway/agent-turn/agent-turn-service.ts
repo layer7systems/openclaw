@@ -108,6 +108,7 @@ export function createAgentTurnService({
     const respond = createAcceptanceRespond(io);
     const {
       request,
+      requestEnv,
       cfg,
       runId,
       allowModelOverride,
@@ -580,6 +581,7 @@ export function createAgentTurnService({
         prepared: preparedDispatch,
         mainRestartRecoveryOwnerLease,
         request,
+        requestEnv,
         cfg,
         cfgForAgent,
         sessionEntry,
