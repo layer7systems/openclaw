@@ -47,6 +47,7 @@ type AgentJobTerminalSnapshot = {
   terminalDelivery?: AgentRunTerminalDeliverySnapshot;
   terminalReceipt?: AgentRunTerminalReceipt;
   terminalReply?: AgentRunTerminalReplySnapshot;
+  agentMeta?: Record<string, unknown>;
 };
 
 type AgentJobSource = "agent" | "chat" | "lifecycle";
@@ -338,6 +339,7 @@ function createSnapshotFromLifecycleEvent(params: {
     ...(terminalDelivery ? { terminalDelivery } : {}),
     ...(terminalReply ? { terminalReply } : {}),
     ...(terminalReceipt ? { terminalReceipt } : {}),
+    ...(data?.agentMeta ? { agentMeta: data.agentMeta } : {}),
     version: nextAgentRunVersion(),
   };
 }
@@ -583,6 +585,7 @@ function publicSnapshot(snapshot: AgentRunObservation): AgentJobTerminalSnapshot
     ...(snapshot.terminalDelivery ? { terminalDelivery: snapshot.terminalDelivery } : {}),
     terminalReceipt: snapshot.terminalReceipt,
     terminalReply: snapshot.terminalReply,
+    ...(snapshot.agentMeta ? { agentMeta: snapshot.agentMeta } : {}),
   };
 }
 

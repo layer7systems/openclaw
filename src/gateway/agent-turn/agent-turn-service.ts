@@ -703,6 +703,7 @@ export function createAgentTurnService({
       ...(snapshot.terminalDelivery ? { terminalDelivery: snapshot.terminalDelivery } : {}),
       terminalReceipt: snapshot.terminalReceipt,
       terminalReply: snapshot.terminalReply,
+      ...(snapshot.agentMeta ? { agentMeta: snapshot.agentMeta } : {}),
     };
   };
 

@@ -93,6 +93,7 @@ export function createAgentCommandLifecycle(params: {
         ...(terminalDelivery ? { terminalDelivery } : {}),
         ...(terminalReceipt ? { terminalReceipt } : {}),
         ...(terminalReply ? { terminalReply } : {}),
+        ...(terminal.metadata.agentMeta ? { agentMeta: terminal.metadata.agentMeta } : {}),
         ...(stopReason === AGENT_RUN_SUPERSEDED_STOP_REASON
           ? { aborted: true, stopReason }
           : abortFields),

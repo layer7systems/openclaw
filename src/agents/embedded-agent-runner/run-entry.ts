@@ -290,6 +290,10 @@ function buildTerminal(params: {
       terminalDisposition: terminalReply.disposition === "visible" ? "visible" : "not-visible",
     };
   }
+  if (meta.agentMeta) {
+    const { terminalReceipt: _tr, ...restAgentMeta } = meta.agentMeta;
+    metadata.agentMeta = restAgentMeta;
+  }
   if (params.behavior.kind === "channel-delivery" || params.behavior.kind === "followup-delivery") {
     for (const key of [
       "stopReason",
