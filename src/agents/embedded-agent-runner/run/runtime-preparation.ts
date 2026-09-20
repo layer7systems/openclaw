@@ -338,6 +338,7 @@ export async function prepareEmbeddedRunRuntime(input: {
       : undefined;
   const authController = createEmbeddedRunAuthController({
     config: params.config,
+    env: params.env,
     agentDir: input.agentDir,
     workspaceDir: input.workspaceDir,
     authStore: attemptAuthProfileStore,

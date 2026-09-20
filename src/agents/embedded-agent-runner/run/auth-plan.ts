@@ -67,6 +67,7 @@ export async function prepareEmbeddedRunAuthPlan(params: {
   markStage?: (stage: string) => void;
 }) {
   const runParams = params.runParams;
+  const runEnv = runParams.env ?? process.env;
   const usesOpenAIAuthRouting = params.provider === OPENAI_PROVIDER_ID;
   const initialHarness = params.getAgentHarness();
   const initialPluginHarnessOwnsTransport = initialHarness.id !== "openclaw";
@@ -145,7 +146,7 @@ export async function prepareEmbeddedRunAuthPlan(params: {
       modelBaseUrl: params.model.baseUrl,
       requestTransportOverrides: params.requestStreamTransportOverrides,
       config: runParams.config,
-      env: process.env,
+      env: runEnv,
       agentDir: params.agentDir,
       workspaceDir: params.workspaceDir,
       metadataSnapshot: params.preparedModelRuntime?.metadataSnapshot,
@@ -162,7 +163,7 @@ export async function prepareEmbeddedRunAuthPlan(params: {
           provider: params.provider,
           config: runParams.config,
           workspaceDir: params.workspaceDir,
-          env: process.env,
+          env: runEnv,
           context,
         }),
     });

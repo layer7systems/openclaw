@@ -190,7 +190,7 @@ export function prepareEmbeddedAttemptToolCatalog(input: {
     provider: attempt.provider,
     config: attempt.config,
     workspaceDir: input.effectiveWorkspace,
-    env: process.env,
+    env: attempt.env ?? process.env,
     modelId: attempt.modelId,
     modelApi: attempt.model.api,
     model: attempt.model,

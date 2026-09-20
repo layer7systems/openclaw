@@ -70,6 +70,22 @@ const musicCompletionEvent: AgentInternalEvent = {
 };
 
 describe("AgentParamsSchema", () => {
+  it("accepts a bounded request environment and rejects invalid names or oversized maps", () => {
+    const base = { message: "run", idempotencyKey: "env-1" };
+    expect(
+      Value.Check(AgentParamsSchema, { ...base, env: { PAPERCLIP_AGENT_ID: "agent-1" } }),
+    ).toBe(true);
+    expect(Value.Check(AgentParamsSchema, { ...base, env: { "INVALID-NAME": "value" } })).toBe(
+      false,
+    );
+    expect(
+      Value.Check(AgentParamsSchema, {
+        ...base,
+        env: Object.fromEntries(Array.from({ length: 129 }, (_, index) => [`KEY_${index}`, "v"])),
+      }),
+    ).toBe(false);
+  });
+
   it("accepts the backend expected-session binding", () => {
     expect(
       Value.Check(AgentParamsSchema, {

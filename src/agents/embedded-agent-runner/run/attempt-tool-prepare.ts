@@ -239,6 +239,7 @@ export function prepareEmbeddedAttemptToolBase(params: {
     ? []
     : (() => {
         const allTools = createOpenClawCodingTools({
+          requestEnv: attempt.env,
           agentId: params.sessionAgentId,
           ...buildEmbeddedAttemptToolRunContext({ ...attempt, trace: params.runTrace }),
           messageChannel: attempt.messageChannel,

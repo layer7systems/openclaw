@@ -916,6 +916,7 @@ export function runAgentAttempt(params: {
         },
         async () => {
           return await runCliAgent({
+            env: params.opts.runEnv,
             preparedRunAdmission: params.preparedRunAdmission,
             sessionId: params.sessionId,
             sessionKey: params.sessionKey,
@@ -1133,6 +1134,7 @@ export function runAgentAttempt(params: {
     ? (continuationTranscriptBody ?? effectivePrompt)
     : continuationTranscriptBody;
   const embeddedRunParams: RunEmbeddedAgentInternalParams = {
+    env: params.opts.runEnv,
     preparedRunAdmission: params.preparedRunAdmission,
     sessionId: params.sessionId,
     sessionKey: params.sessionKey,

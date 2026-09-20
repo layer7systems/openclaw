@@ -35,6 +35,7 @@ import type { AgentTurnContext, AgentTurnIo, AgentTurnPrincipal } from "./types.
 
 export type AgentRequestPreflight = {
   request: AgentRunRequest;
+  requestEnv?: Readonly<Record<string, string>>;
   cfg: ReturnType<AgentTurnContext["getRuntimeConfig"]>;
   runId: string;
   allowModelOverride: boolean;
@@ -66,6 +67,18 @@ export function prepareAgentRequestPreflight(params: {
   const { request } = params;
   const cfg = params.context.getRuntimeConfig();
   const canUseInternalRuntimeHandoff = resolveCanUseInternalRuntimeHandoff(params.client);
+  if (request.env !== undefined && !canUseInternalRuntimeHandoff) {
+    params.io.emitAcceptance([
+      false,
+      undefined,
+      errorShape(
+        ErrorCodes.INVALID_REQUEST,
+        "request-scoped env is reserved for trusted backend callers.",
+      ),
+    ]);
+    return undefined;
+  }
+  const requestEnv = request.env ? Object.freeze({ ...request.env }) : undefined;
   const requestSessionKey = request.sessionKey?.trim();
   const parsedRequestSessionKey = requestSessionKey
     ? parseAgentSessionKey(requestSessionKey)
@@ -280,6 +293,7 @@ export function prepareAgentRequestPreflight(params: {
   });
   return {
     request,
+    requestEnv,
     cfg,
     runId,
     allowModelOverride,

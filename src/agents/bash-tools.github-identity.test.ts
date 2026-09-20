@@ -51,6 +51,29 @@ function prepare(
 }
 
 describe("exec GitHub identity", () => {
+  it("keeps concurrent request environments isolated and above ambient fallback", async () => {
+    const ambient = captureEnv(["OPENCLAW_REQUEST_ENV_SENTINEL"]);
+    setTestEnvValue("OPENCLAW_REQUEST_ENV_SENTINEL", "gateway-fallback");
+    try {
+      const resolve = async (sentinel: string) =>
+        resolvePreparedExecEnvironment({
+          execParams: { command: "printenv OPENCLAW_REQUEST_ENV_SENTINEL" },
+          host: "gateway",
+          requestEnv: { OPENCLAW_REQUEST_ENV_SENTINEL: sentinel },
+          defaultPathPrepend: [],
+          warnings: [],
+        }).env.OPENCLAW_REQUEST_ENV_SENTINEL;
+
+      await expect(Promise.all([resolve("run-a"), resolve("run-b")])).resolves.toEqual([
+        "run-a",
+        "run-b",
+      ]);
+      expect(process.env.OPENCLAW_REQUEST_ENV_SENTINEL).toBe("gateway-fallback");
+    } finally {
+      ambient.restore();
+    }
+  });
+
   it("blanks ambient service tokens and applies managed identity only to local gateway exec", () => {
     setTestEnvValue("GH_TOKEN", "ambient-token");
     setTestEnvValue("GITHUB_TOKEN", "ambient-fallback");

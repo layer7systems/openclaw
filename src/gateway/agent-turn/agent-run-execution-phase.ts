@@ -64,6 +64,7 @@ export function startAgentRunExecution(params: {
   prepared: PreparedAgentRunDispatch;
   mainRestartRecoveryOwnerLease?: MainSessionRecoveryOwnerLease;
   request: AgentRunRequest;
+  requestEnv?: Readonly<Record<string, string>>;
   cfg: OpenClawConfig;
   cfgForAgent?: OpenClawConfig;
   sessionEntry?: SessionEntry;
@@ -279,6 +280,14 @@ export function startAgentRunExecution(params: {
             cronCreatorAuthority: prepared.cronCreatorAuthority,
             ingressOpts: {
               message,
+              runEnv: params.requestEnv
+                ? Object.freeze({
+                    ...(Object.fromEntries(
+                      Object.entries(process.env).filter(([, value]) => typeof value === "string"),
+                    ) as Record<string, string>),
+                    ...params.requestEnv,
+                  })
+                : undefined,
               images: params.images,
               imageOrder: params.imageOrder,
               media: params.media,

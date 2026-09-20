@@ -167,6 +167,8 @@ export { resolveToolLoopDetectionConfig } from "./tool-loop-detection-config.js"
 type OpenClawCodingToolsOptions = {
   agentId?: string;
   exec?: ExecToolDefaults & ProcessToolDefaults;
+  /** Trusted request-scoped environment forwarded only to subprocesses. */
+  requestEnv?: Readonly<Record<string, string>>;
   messageProvider?: string;
   /** Canonical transport channel when tool-policy provider differs from delivery channel. */
   messageChannel?: string;
@@ -597,6 +599,7 @@ function createOpenClawCodingToolsInternal(options?: OpenClawCodingToolsOptions)
       ask: effectiveExecPolicy.ask,
       config: execRuntimeConfig,
       preparedRunEnvironment,
+      requestEnv: options?.requestEnv,
       reviewer: options?.exec?.reviewer ?? execConfig.reviewer,
       trigger: options?.trigger,
       node: options?.exec?.node ?? execConfig.node,

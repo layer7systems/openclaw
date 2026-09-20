@@ -290,6 +290,17 @@ export const PollParamsSchema = closedObject({
 /** Main agent-run request accepted by the gateway. */
 export const AgentParamsSchema = closedObject({
   message: NonEmptyString,
+  /** Trusted, request-scoped environment overrides. Values are never persisted. */
+  env: Type.Optional(
+    Type.Record(Type.String(), Type.String({ maxLength: 32768 }), {
+      maxProperties: 128,
+      propertyNames: {
+        type: "string",
+        pattern: "^[A-Za-z_][A-Za-z0-9_]*$",
+        maxLength: 128,
+      },
+    }),
+  ),
   agentId: Type.Optional(NonEmptyString),
   provider: Type.Optional(Type.String()),
   model: Type.Optional(Type.String()),

@@ -25,6 +25,8 @@ import type { PreparedGitHubToolEnvironment } from "./github-tool-identity.js";
 
 /** Runtime defaults passed into exec/process tool factories. */
 export type ExecToolDefaults = {
+  /** Trusted run-level overrides applied above gateway process fallback. */
+  requestEnv?: Readonly<Record<string, string>>;
   hasCronTool?: boolean;
   host?: ExecTarget;
   mode?: ExecMode;

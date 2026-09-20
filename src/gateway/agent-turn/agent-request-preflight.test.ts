@@ -375,6 +375,39 @@ describe("agent request Swarm preflight", () => {
   });
 });
 
+describe("agent request environment preflight", () => {
+  function prepare(backend: boolean) {
+    const respond = vi.fn();
+    const result = prepareAgentRequestPreflight({
+      request: {
+        message: "run",
+        idempotencyKey: "env-run",
+        env: { SENTINEL: "secret-value" },
+      },
+      context: { getRuntimeConfig: () => ({}), dedupe: new Map() },
+      client: backend
+        ? { connect: { client: { mode: "backend" }, scopes: ["operator.write"] } }
+        : null,
+      io: createAgentTurnIo(respond),
+    } as never);
+    return { respond, result };
+  }
+
+  it("accepts env only from a trusted backend and copies the input", () => {
+    const denied = prepare(false);
+    expect(denied.result).toBeUndefined();
+    expect(denied.respond).toHaveBeenCalledWith(
+      false,
+      undefined,
+      expect.objectContaining({ message: expect.stringContaining("trusted backend") }),
+    );
+
+    const accepted = prepare(true);
+    expect(accepted.result?.requestEnv).toEqual({ SENTINEL: "secret-value" });
+    expect(Object.isFrozen(accepted.result?.requestEnv)).toBe(true);
+  });
+});
+
 describe("agent request restart recovery preflight", () => {
   function runRestartRecoveryPreflight(
     backend: boolean,

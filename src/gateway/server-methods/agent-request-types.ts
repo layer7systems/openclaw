@@ -3,6 +3,7 @@ import type { InputProvenance } from "../../sessions/input-provenance.js";
 
 export type AgentRunRequest = {
   message: string;
+  env?: Record<string, string>;
   agentId?: string;
   provider?: string;
   model?: string;
